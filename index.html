@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Application Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar__brand">DevHire – Job Application Portal</div>
+    <nav class="navbar__nav">
+      <button id="nav-apply" class="nav-btn nav-btn--active">Apply</button>
+      <button id="nav-applications" class="nav-btn">Applications</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- /apply page -->
+    <section id="apply-page" class="card">
+      <h2>Apply for a Job</h2>
+      <p class="subtitle">
+        Fill all the required fields and upload your resume (PDF). The application will be stored in localStorage and sent to a mock API.
+      </p>
+
+      <form id="application-form" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" placeholder="Enter your full name" />
+          <small class="error" id="error-name"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+          <small class="error" id="error-email"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" placeholder="10-digit mobile number" />
+          <small class="error" id="error-phone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="experience">Experience (in years) *</label>
+          <select id="experience">
+            <option value="">Select experience</option>
+            <option value="0">Fresher (0 years)</option>
+            <option value="1">1 year</option>
+            <option value="2">2 years</option>
+            <option value="3">3 years</option>
+            <option value="4">4+ years</option>
+          </select>
+          <small class="error" id="error-experience"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="resume">Resume Upload (PDF) *</label>
+          <input type="file" id="resume" accept=".pdf" />
+          <small class="error" id="error-resume"></small>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Application</button>
+        <p class="success-message" id="success-message"></p>
+      </form>
+    </section>
+
+    <!-- /applications page -->
+    <section id="applications-page" class="card hidden">
+      <h2>Submitted Applications</h2>
+      <p class="subtitle">
+        View, search, and filter all job applications stored in localStorage.
+      </p>
+
+      <div class="filters">
+        <input
+          type="text"
+          id="search-name"
+          placeholder="Search by candidate name..."
+        />
+        <select id="filter-experience">
+          <option value="">Filter by experience</option>
+          <option value="0">Fresher (0 years)</option>
+          <option value="1">1+ years</option>
+          <option value="2">2+ years</option>
+          <option value="3">3+ years</option>
+          <option value="4">4+ years</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email / Phone</th>
+              <th>Experience</th>
+              <th>Resume</th>
+            </tr>
+          </thead>
+          <tbody id="applications-tbody">
+            <!-- Rows from JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <p id="empty-state" class="empty-state hidden">
+        No applications found. Submit one from the <span class="tag">Apply</span> page.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
